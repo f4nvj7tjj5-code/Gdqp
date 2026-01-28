@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quiz GDQP–AN</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+}
+h1 {
+  text-align: center;
+}
+.question {
+  margin-bottom: 15px;
+}
+.answers label {
+  display: block;
+  margin: 5px 0;
+}
+button {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+.result {
+  font-size: 18px;
+  text-align: center;
+  font-weight: bold;
+}
+.correct { color: green; }
+.wrong { color: red; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>QUIZ GIÁO DỤC QUỐC PHÒNG – AN NINH</h1>
+
+<form id="quiz">
+
+<script>
+const questions = [
+{
+q: "Theo quan điểm của chủ nghĩa Mác – Lênin, chiến tranh là:",
+a: ["Hiện tượng xã hội mang tính vĩnh viễn",
+    "Hiện tượng chính trị – xã hội có tính lịch sử",
+    "Xung đột tự phát ngẫu nhiên",
+    "Xung đột không mang tính xã hội"],
+c: 1
+},
+{
+q: "Bản chất của chiến tranh theo chủ nghĩa Mác – Lênin là:",
+a: ["Thủ đoạn kinh tế của một giai cấp",
+    "Tiếp tục mục tiêu kinh tế bằng bạo lực",
+    "Tiếp tục của chính trị bằng thủ đoạn bạo lực",
+    "Thủ đoạn quân sự thuần túy"],
+c: 2
+},
+{
+q: "Ngày thành lập Quân đội nhân dân Việt Nam là:",
+a: ["19/12/1946", "22/12/1944", "02/09/1945", "30/04/1975"],
+c: 1
+},
+{
+q: "Ba chức năng cơ bản của Quân đội nhân dân Việt Nam là:",
+a: ["Chiến đấu – SSCĐ – lao động sản xuất",
+    "Chiến đấu – công tác – lao động sản xuất",
+    "Chiến đấu – bảo vệ kinh tế – đối ngoại",
+    "Chiến đấu – giữ gìn hòa bình"],
+c: 1
+},
+{
+q: "Chiều rộng lãnh hải của Việt Nam là:",
+a: ["10 hải lý", "12 hải lý", "14 hải lý", "15 hải lý"],
+c: 1
+}
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<p><strong>Câu ${index+1}:</strong> ${item.q}</p>`;
+  const answers = document.createElement("div");
+  answers.className = "answers";
+
+  item.a.forEach((ans, i) => {
+    answers.innerHTML += `
+      <label>
+        <input type="radio" name="q${index}" value="${i}"> ${ans}
+      </label>`;
+  });
+
+  div.appendChild(answers);
+  quiz.appendChild(div);
+});
+
+</script>
+
+<button type="button" onclick="submitQuiz()">Nộp bài</button>
+</form>
+
+<div id="result" class="result"></div>
+</div>
+
+<script>
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    const answer = document.querySelector(`input[name="q${i}"]:checked`);
+    if (answer && parseInt(answer.value) === q.c) score++;
+  });
+  document.getElementById("result").innerHTML =
+    `Bạn làm đúng ${score} / ${questions.length} câu`;
+}
+</script>
+
+</body>
+</html>
